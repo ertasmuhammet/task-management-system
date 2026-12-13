@@ -1,0 +1,29 @@
+@baseUrl = http://localhost:5052
+@email = admin@test.com
+@password = <your Seed:AdminPassword>
+
+### Sign in (paste the returned accessToken into @accessToken below)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+###
+@accessToken = <access-token>
+
+### List projects
+GET {{baseUrl}}/api/projects?pageNumber=1&pageSize=10
+Authorization: Bearer {{accessToken}}
+
+### Create a project
+POST {{baseUrl}}/api/projects
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Demo Project",
+  "description": "Created from the .http file"
+}

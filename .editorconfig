@@ -1,0 +1,76 @@
+# EditorConfig: VS, Rider ve VS Code'un aynı biçim kurallarını kullanmasını sağlar.
+# Ayrıca .NET analizcileri C# stil kurallarını buradan okur.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{json,yml,yaml,csproj,props,targets,xml}]
+indent_size = 2
+
+[*.sln]
+end_of_line = crlf
+indent_style = tab
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+# --- Organizasyon ---
+dotnet_sort_system_directives_first = true
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:suggestion
+
+# --- var kullanımı ---
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+
+# --- Modern C# tercihleri ---
+csharp_style_prefer_primary_constructors = false:silent
+csharp_prefer_braces = true:suggestion
+csharp_style_expression_bodied_methods = false:silent
+csharp_style_prefer_switch_expression = true:suggestion
+csharp_style_prefer_pattern_matching = true:suggestion
+dotnet_style_prefer_collection_expression = true:suggestion
+
+# --- Kullanılmayan kod ---
+dotnet_diagnostic.IDE0005.severity = suggestion   # gereksiz using
+dotnet_diagnostic.IDE0051.severity = warning      # kullanılmayan private üye
+dotnet_diagnostic.IDE0052.severity = warning      # okunmayan private üye
+
+# --- İsimlendirme ---
+# private alanlar: _camelCase
+dotnet_naming_rule.private_fields_underscore.symbols  = private_fields
+dotnet_naming_rule.private_fields_underscore.style    = underscore_camel
+dotnet_naming_rule.private_fields_underscore.severity = warning
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+
+# const alanlar: PascalCase (bu kural yukarıdakinden önce eşleşsin)
+dotnet_naming_rule.constants_pascal.symbols  = constants
+dotnet_naming_rule.constants_pascal.style    = pascal
+dotnet_naming_rule.constants_pascal.severity = warning
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.applicable_accessibilities = private, internal, protected, public, protected_internal, private_protected
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+# interface'ler: I ile başlar
+dotnet_naming_rule.interfaces_i_prefix.symbols  = interfaces
+dotnet_naming_rule.interfaces_i_prefix.style    = i_prefix
+dotnet_naming_rule.interfaces_i_prefix.severity = warning
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.i_prefix.capitalization = pascal_case
+dotnet_naming_style.i_prefix.required_prefix = I
+
+# Migration dosyaları EF tarafından üretilir; stil uyarısı vermesin.
+[**/Migrations/*.cs]
+generated_code = true

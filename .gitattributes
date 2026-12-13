@@ -1,0 +1,26 @@
+# Satır sonlarını Git yönetsin: depoda her metin dosyası LF olarak saklanır.
+# Böylece macOS (LF) ve Windows (CRLF) geliştiricileri aynı dosyada
+# "satırın tamamı değişti" gürültüsü üretmez.
+* text=auto eol=lf
+
+# Visual Studio .sln dosyalarını CRLF bekler; kendisi yeniden yazdığında
+# gereksiz değişiklik oluşmasın diye CRLF sabitlenir.
+*.sln text eol=crlf
+
+# Windows betikleri CRLF, Unix betikleri LF olmalı.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh  text eol=lf
+
+# İkili dosyalar: Git bunlarda satır sonu dönüştürmesi veya diff yapmaz.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.pdf  binary
+*.zip  binary
+*.dll  binary
+*.exe  binary
+*.pdb  binary
